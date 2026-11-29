@@ -3,7 +3,7 @@ using GarageGroup.Infra;
 
 namespace GarageGroup.Internal.Timesheet;
 
-// The support project of an incident: the time of the incident is accounted for it
+// The support project of an incident, which the time of the incident is accounted for, and the number of the incident
 [DbEntity("incident", AliasName)]
 internal sealed partial record class DbIncidentProject : IDbEntity<DbIncidentProject>
 {
@@ -18,4 +18,7 @@ internal sealed partial record class DbIncidentProject : IDbEntity<DbIncidentPro
 
     [DbSelect(All, AliasName, $"{AliasName}.gg_supportprojectidname")]
     public string? SupportProjectName { get; init; }
+
+    [DbSelect(All, AliasName, $"{AliasName}.ticketnumber")]
+    public string? Number { get; init; }
 }

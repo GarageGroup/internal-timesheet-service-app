@@ -12,7 +12,7 @@ partial class ProjectSetGetFuncTest
     {
         FlatArray<DbIncident> incidents =
         [
-            new() { ProjectId = new("5660cb5b-e3de-465a-9c2a-5a445c1faa1a"), ProjectName = "Incident with project", FinProjectName = "Some support project" },
+            new() { ProjectId = new("5660cb5b-e3de-465a-9c2a-5a445c1faa1a"), ProjectName = "Incident with project", FinProjectName = "Some support project", Number = "GCS-1" },
             new() { ProjectId = new("0a1b2c3d-0000-4000-8000-000000000001"), ProjectName = "Incident without project", FinProjectName = " " }
         ];
 
@@ -52,5 +52,13 @@ partial class ProjectSetGetFuncTest
 
         // A project is accounted for itself
         Assert.Null(finProjects["Some project"]);
+
+        // Only an incident has a number
+        var numbers = actual.SuccessOrThrow().Projects.AsEnumerable().ToDictionary(static project => project.Name, static project => project.Number);
+
+        Assert.Equal("GCS-1", numbers["Incident with project"]);
+        Assert.Null(numbers["Incident without project"]);
+        Assert.Null(numbers["Lead of MS"]);
+        Assert.Null(numbers["Some project"]);
     }
 }

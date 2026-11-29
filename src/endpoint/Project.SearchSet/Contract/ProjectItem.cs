@@ -30,4 +30,8 @@ public sealed record class ProjectItem
     [SwaggerDescription(Out.FinProjectNameDescription)]
     [StringExample(Out.FinProjectNameExample)]
     public string? FinProjectName { get; init; }
+
+    [SwaggerDescription(Out.NumberDescription)]
+    [StringExample(Out.NumberExample)]
+    public string? Number { get; init; }
 }

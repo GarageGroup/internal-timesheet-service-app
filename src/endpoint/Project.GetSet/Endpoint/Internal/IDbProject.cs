@@ -21,4 +21,9 @@ internal interface IDbProject
     string? FinProjectName
         =>
         null;
+
+    // The number that tells apart the items of the same name; only an incident has it
+    string? Number
+        =>
+        null;
 }

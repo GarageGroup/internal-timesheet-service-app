@@ -233,7 +233,8 @@ partial class ProjectSetGetFuncTest
             [
                 "i.incidentid AS ProjectId",
                 "i.title AS ProjectName",
-                "i.gg_supportprojectidname AS FinProjectName"
+                "i.gg_supportprojectidname AS FinProjectName",
+                "i.ticketnumber AS Number"
             ],
             Filter = new DbRawFilter("i.statecode = 0")
         };

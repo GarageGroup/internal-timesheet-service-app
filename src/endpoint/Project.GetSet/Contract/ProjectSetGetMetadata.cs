@@ -63,5 +63,11 @@ internal static class ProjectSetGetMetadata
             "It is absent for a project, which is accounted for itself, and when such a project is not known.";
 
         public const string FinProjectNameExample = "Presales (MS)";
+
+        public const string NumberDescription
+            =
+            "Number of the incident. It tells apart the incidents that have the same name. It is absent for the other types.";
+
+        public const string NumberExample = "GCS-251702-01384";
     }
 }

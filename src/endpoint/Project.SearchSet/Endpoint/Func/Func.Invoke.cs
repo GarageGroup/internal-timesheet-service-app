@@ -30,43 +30,49 @@ partial class ProjectSetSearchFunc
             (success, token) => AddFinProjectsAsync(GetProjects(success.Value).ToArray(), token));
 
     // The search does not return the fields the project of a lead, an opportunity or an incident depends on,
-    // so they are read for the found items. The names are an addition to the search result:
+    // nor the number of an incident, so they are read for the found items. They are an addition to the search result:
     // if they cannot be read, the items are returned without them
     private async ValueTask<ProjectSetSearchOut> AddFinProjectsAsync(ProjectItem[] projects, CancellationToken cancellationToken)
     {
-        var names = await Task.WhenAll(
-            GetNamesAsync<DbLeadUnit>(
+        var details = await Task.WhenAll(
+            GetDetailsAsync<DbLeadUnit>(
                 projects, ProjectType.Lead, DbLeadUnit.QueryAll, DbLeadUnit.IdFieldName,
-                static item => new(item.Id, PresaleProject.FindName(item.BusinessUnitName)), cancellationToken),
-            GetNamesAsync<DbOpportunityUnit>(
+                static item => new(item.Id, PresaleProject.FindName(item.BusinessUnitName), null), cancellationToken),
+            GetDetailsAsync<DbOpportunityUnit>(
                 projects, ProjectType.Opportunity, DbOpportunityUnit.QueryAll, DbOpportunityUnit.IdFieldName,
-                static item => new(item.Id, PresaleProject.FindName(item.BusinessUnitName)), cancellationToken),
-            GetNamesAsync<DbIncidentProject>(
+                static item => new(item.Id, PresaleProject.FindName(item.BusinessUnitName), null), cancellationToken),
+            GetDetailsAsync<DbIncidentProject>(
                 projects, ProjectType.Incident, DbIncidentProject.QueryAll, DbIncidentProject.IdFieldName,
-                static item => new(item.Id, item.SupportProjectName), cancellationToken)).ConfigureAwait(false);
+                static item => new(item.Id, item.SupportProjectName, item.Number), cancellationToken)).ConfigureAwait(false);
 
-        var finProjectNames = new Dictionary<(ProjectType, Guid), string>();
-        foreach (var (type, id, name) in names.SelectMany(static items => items))
+        var detailsByProject = new Dictionary<(ProjectType, Guid), ProjectDetails>();
+        foreach (var (type, detail) in details.SelectMany(static items => items))
         {
-            finProjectNames[(type, id)] = name;
+            detailsByProject[(type, detail.Id)] = detail;
         }
 
         return new()
         {
-            Projects = projects.Select(WithFinProject).ToFlatArray()
+            Projects = projects.Select(WithDetails).ToFlatArray()
         };
 
-        ProjectItem WithFinProject(ProjectItem project)
+        ProjectItem WithDetails(ProjectItem project)
             =>
-            finProjectNames.TryGetValue((project.Type, project.Id), out var name) ? project with { FinProjectName = name } : project;
+            detailsByProject.TryGetValue((project.Type, project.Id), out var detail)
+                ? project with
+                {
+                    FinProjectName = string.IsNullOrWhiteSpace(detail.FinProjectName) ? null : detail.FinProjectName,
+                    Number = string.IsNullOrWhiteSpace(detail.Number) ? null : detail.Number
+                }
+                : project;
     }
 
-    private async Task<List<(ProjectType Type, Guid Id, string Name)>> GetNamesAsync<TDb>(
+    private async Task<List<(ProjectType Type, ProjectDetails Details)>> GetDetailsAsync<TDb>(
         ProjectItem[] projects,
         ProjectType type,
         DbSelectQuery query,
         string idFieldName,
-        Func<TDb, KeyValuePair<Guid, string?>> map,
+        Func<TDb, ProjectDetails> map,
         CancellationToken cancellationToken)
         where TDb : IDbEntity<TDb>
     {
@@ -91,13 +97,10 @@ partial class ProjectSetSearchFunc
             return [];
         }
 
-        return
-        [
-            .. result.SuccessOrThrow().AsEnumerable().Select(map)
-                .Where(static item => string.IsNullOrWhiteSpace(item.Value) is false)
-                .Select(item => (type, item.Key, item.Value!))
-        ];
+        return [.. result.SuccessOrThrow().AsEnumerable().Select(item => (type, map.Invoke(item)))];
     }
+
+    private sealed record class ProjectDetails(Guid Id, string? FinProjectName, string? Number);
 
     private static IEnumerable<ProjectItem> GetProjects(FlatArray<DataverseSearchItem> items)
     {

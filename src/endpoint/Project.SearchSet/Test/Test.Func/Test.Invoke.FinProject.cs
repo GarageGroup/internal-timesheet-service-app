@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -53,7 +54,7 @@ partial class ProjectSetSearchFuncTest
                 new() { Id = SecondLeadId, BusinessUnitName = "gg-y" }
             ],
             opportunities: (FlatArray<DbOpportunityUnit>)[new() { Id = OpportunityId, BusinessUnitName = "GG-Outstaff" }],
-            incidents: (FlatArray<DbIncidentProject>)[new() { Id = IncidentId, SupportProjectName = "Some support project" }]);
+            incidents: (FlatArray<DbIncidentProject>)[new() { Id = IncidentId, SupportProjectName = "Some support project", Number = "GCS-1" }]);
 
         var func = new ProjectSetSearchFunc(BuildMockDataverseApi(MixedDataverseOutput).Object, mockSqlApi.Object);
 
@@ -67,7 +68,7 @@ partial class ProjectSetSearchFuncTest
                 new(LeadId, "Some lead", ProjectType.Lead) { FinProjectName = "Presales (MS)" },
                 new(SecondLeadId, "Second lead", ProjectType.Lead) { FinProjectName = "Presales (Yandex)" },
                 new(OpportunityId, "Some opportunity", ProjectType.Opportunity) { FinProjectName = "Presales (Outstaff)" },
-                new(IncidentId, "Some incident", ProjectType.Incident) { FinProjectName = "Some support project" }
+                new(IncidentId, "Some incident", ProjectType.Incident) { FinProjectName = "Some support project", Number = "GCS-1" }
             ]
         };
 
@@ -96,7 +97,7 @@ partial class ProjectSetSearchFuncTest
 
         var expectedIncidentQuery = new DbSelectQuery("incident", "i")
         {
-            SelectedFields = ["i.incidentid AS Id", "i.gg_supportprojectidname AS SupportProjectName"],
+            SelectedFields = ["i.incidentid AS Id", "i.gg_supportprojectidname AS SupportProjectName", "i.ticketnumber AS Number"],
             Filter = new DbParameterArrayFilter("i.incidentid", DbArrayFilterOperator.In, new(IncidentId), "id")
         };
 
@@ -130,7 +131,7 @@ partial class ProjectSetSearchFuncTest
                 new() { Id = SecondLeadId, BusinessUnitName = null }
             ],
             opportunities: default(FlatArray<DbOpportunityUnit>),
-            incidents: (FlatArray<DbIncidentProject>)[new() { Id = IncidentId, SupportProjectName = "  " }]);
+            incidents: (FlatArray<DbIncidentProject>)[new() { Id = IncidentId, SupportProjectName = "  ", Number = "GCS-2" }]);
 
         var func = new ProjectSetSearchFunc(BuildMockDataverseApi(MixedDataverseOutput).Object, mockSqlApi.Object);
 
@@ -138,6 +139,9 @@ partial class ProjectSetSearchFuncTest
 
         Assert.True(actual.IsSuccess);
         Assert.All(actual.SuccessOrThrow().Projects.AsEnumerable(), static project => Assert.Null(project.FinProjectName));
+
+        // The number of an incident does not depend on its project
+        Assert.Equal("GCS-2", actual.SuccessOrThrow().Projects.AsEnumerable().Single(static project => project.Id == IncidentId).Number);
     }
 
     [Fact]
