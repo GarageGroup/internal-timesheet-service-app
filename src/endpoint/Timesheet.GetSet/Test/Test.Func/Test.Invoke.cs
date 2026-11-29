@@ -38,7 +38,9 @@ partial class TimesheetSetGetFuncTest
                 "t.gg_description AS Description",
                 "t.activityid AS Id",
                 "t.statecode AS TimesheetStateCode",
-                "t.gg_date AS Date"
+                "t.gg_date AS Date",
+                "t.gg_finproject_id AS FinProjectId",
+                "t.gg_finproject_idname AS FinProjectName"
             ],
             JoinedTables =
             [

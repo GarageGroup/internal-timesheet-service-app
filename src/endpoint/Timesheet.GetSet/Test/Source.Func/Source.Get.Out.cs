@@ -26,7 +26,9 @@ partial class TimesheetSetGetFuncSource
                         Description = "Some description",
                         Id = Guid.Parse("c19387fa-7bbd-45ae-bc5f-8b2003c764af"),
                         TimesheetStateCode = 0,
-                        Date = new(2024, 02, 01, 16, 30, 23)
+                        Date = new(2024, 02, 01, 16, 30, 23),
+                        FinProjectId = Guid.Parse("7c0e9c0a-6f5b-4f6e-9a57-0d8c2d1b9f11"),
+                        FinProjectName = "Some support project"
                     },
                     new()
                     {
@@ -38,7 +40,9 @@ partial class TimesheetSetGetFuncSource
                         Description = null,
                         Id = Guid.Parse("64aa110f-258a-4771-8a6b-21e8fb9fed5d"),
                         TimesheetStateCode = StateCode.Active,
-                        Date = new(2024, 12, 21, 11, 10, 21)
+                        Date = new(2024, 12, 21, 11, 10, 21),
+                        FinProjectId = Guid.Parse("0b3f6d7e-52f1-4f0c-8a3e-6a4c9d2e1b55"),
+                        FinProjectName = "\t "
                     },
                     new()
                     {
@@ -51,7 +55,9 @@ partial class TimesheetSetGetFuncSource
                         Id = Guid.Parse("a4db6d8e-a632-4f9c-ad8c-1c49261b6d85"),
                         TimesheetStateCode = StateCode.Canceled,
                         Date = new(2024, 03, 02, 12, 10, 24),
-                        ProjectComment = "\t\t\t"
+                        ProjectComment = "\t\t\t",
+                        FinProjectId = Guid.Parse("52eb8367-f30f-4571-a6b5-333d59fbedf0"),
+                        FinProjectName = "Some Second Lead"
                     },
                     new()
                     {
@@ -90,7 +96,9 @@ partial class TimesheetSetGetFuncSource
                             isActive: true,
                             date: new(2024, 02, 01))
                         {
-                            ProjectComment = "Some comment"
+                            ProjectComment = "Some comment",
+                            FinProjectId = Guid.Parse("7c0e9c0a-6f5b-4f6e-9a57-0d8c2d1b9f11"),
+                            FinProjectName = "Some support project"
                         },
                         new(
                             duration : 5,
@@ -100,7 +108,11 @@ partial class TimesheetSetGetFuncSource
                             description : string.Empty,
                             id: Guid.Parse("64aa110f-258a-4771-8a6b-21e8fb9fed5d"),
                             isActive: true,
-                            date: new(2024, 12, 21)),
+                            date: new(2024, 12, 21))
+                        {
+                            // A name of white spaces is not a name
+                            FinProjectId = Guid.Parse("0b3f6d7e-52f1-4f0c-8a3e-6a4c9d2e1b55")
+                        },
                         new(
                             duration : 2.5m,
                             projectId: Guid.Parse("52eb8367-f30f-4571-a6b5-333d59fbedf0"),
@@ -109,7 +121,11 @@ partial class TimesheetSetGetFuncSource
                             description : string.Empty,
                             id: Guid.Parse("a4db6d8e-a632-4f9c-ad8c-1c49261b6d85"),
                             isActive: false,
-                            date: new(2024, 03, 02)),
+                            date: new(2024, 03, 02))
+                        {
+                            FinProjectId = Guid.Parse("52eb8367-f30f-4571-a6b5-333d59fbedf0"),
+                            FinProjectName = "Some Second Lead"
+                        },
                         new(
                             duration : 7,
                             projectId: Guid.Parse("de1a7bf8-7991-4c2a-870d-e6153e83ee0a"),

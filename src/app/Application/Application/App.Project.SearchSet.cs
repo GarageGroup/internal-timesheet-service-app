@@ -8,5 +8,5 @@ partial class Application
     [EndpointApplicationExtension]
     internal static Dependency<ProjectSetSearchEndpoint> UseProjectSetSearchEndpoint()
         =>
-        UseDataverseApi().UseProjectSetSearchEndpoint();
+        UseDataverseApi().With(UseSqlApi()).UseProjectSetSearchEndpoint();
 }

@@ -26,4 +26,8 @@ public sealed record class ProjectItem
     [SwaggerDescription(Out.TypeDescription)]
     [StringExample(Out.TypeExample)]
     public ProjectType Type { get; }
+
+    [SwaggerDescription(Out.FinProjectNameDescription)]
+    [StringExample(Out.FinProjectNameExample)]
+    public string? FinProjectName { get; init; }
 }

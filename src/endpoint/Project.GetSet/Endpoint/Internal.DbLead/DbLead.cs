@@ -45,4 +45,8 @@ internal sealed partial record class DbLead : IDbEntity<DbLead>, IDbProject
     DateTime? IDbProject.LastTimesheetDate
         =>
         null;
+
+    string? IDbProject.FinProjectName
+        =>
+        PresaleProject.FindName(BusinessUnitName);
 }

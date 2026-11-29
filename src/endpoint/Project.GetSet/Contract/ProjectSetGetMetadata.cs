@@ -56,5 +56,12 @@ internal static class ProjectSetGetMetadata
             "Description of the project.";
 
         public const string CommentExample = "All internal activities.";
+
+        public const string FinProjectNameDescription
+            =
+            "Name of the project the time logged for this lead, opportunity or incident is accounted for. " +
+            "It is absent for a project, which is accounted for itself, and when such a project is not known.";
+
+        public const string FinProjectNameExample = "Presales (MS)";
     }
 }

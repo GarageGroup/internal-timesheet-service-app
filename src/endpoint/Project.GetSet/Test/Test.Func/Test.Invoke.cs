@@ -151,7 +151,8 @@ partial class ProjectSetGetFuncTest
             SelectedFields =
             [
                 "o.opportunityid AS ProjectId",
-                "o.name AS ProjectName"
+                "o.name AS ProjectName",
+                "o.owningbusinessunitname AS BusinessUnitName"
             ],
             Filter = new DbRawFilter("o.statecode = 0")
         };
@@ -191,7 +192,8 @@ partial class ProjectSetGetFuncTest
             [
                 "l.leadid AS ProjectId",
                 "l.companyname AS CompanyName",
-                "l.subject AS Subject"
+                "l.subject AS Subject",
+                "l.owningbusinessunitname AS BusinessUnitName"
             ],
             Filter = new DbRawFilter("l.statecode = 0")
         };
@@ -230,7 +232,8 @@ partial class ProjectSetGetFuncTest
             SelectedFields =
             [
                 "i.incidentid AS ProjectId",
-                "i.title AS ProjectName"
+                "i.title AS ProjectName",
+                "i.gg_supportprojectidname AS FinProjectName"
             ],
             Filter = new DbRawFilter("i.statecode = 0")
         };

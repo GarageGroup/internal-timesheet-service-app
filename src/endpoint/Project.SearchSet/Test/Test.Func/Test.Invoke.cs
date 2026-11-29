@@ -15,7 +15,7 @@ partial class ProjectSetSearchFuncTest
         ProjectSetSearchIn input, DataverseSearchIn expectedInput)
     {
         var mockDataverseApi = BuildMockDataverseApi(SomeDataverseOutput);
-        var func = new ProjectSetSearchFunc(mockDataverseApi.Object);
+        var func = new ProjectSetSearchFunc(mockDataverseApi.Object, BuildMockSqlApi().Object);
 
         _ = await func.InvokeAsync(input, TestContext.Current.CancellationToken);
 
@@ -41,7 +41,7 @@ partial class ProjectSetSearchFuncTest
         var dataverseFailure = sourceException.ToFailure(sourceFailureCode, "Some failure text");
 
         var mockDataverseApi = BuildMockDataverseApi(dataverseFailure);
-        var func = new ProjectSetSearchFunc(mockDataverseApi.Object);
+        var func = new ProjectSetSearchFunc(mockDataverseApi.Object, BuildMockSqlApi().Object);
 
         var actual = await func.InvokeAsync(SomeSearchInput, TestContext.Current.CancellationToken);
         var expected = Failure.Create(expectedFailureCode, "Some failure text", sourceException);
@@ -56,7 +56,7 @@ partial class ProjectSetSearchFuncTest
     {
         var mockDataverseApi = BuildMockDataverseApi(dataverseOutput);
 
-        var func = new ProjectSetSearchFunc(mockDataverseApi.Object);
+        var func = new ProjectSetSearchFunc(mockDataverseApi.Object, BuildMockSqlApi().Object);
         var actual = await func.InvokeAsync(SomeSearchInput, TestContext.Current.CancellationToken);
 
         Assert.StrictEqual(expected, actual);

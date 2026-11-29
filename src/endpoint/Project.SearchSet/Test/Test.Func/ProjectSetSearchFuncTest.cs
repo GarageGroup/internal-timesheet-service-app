@@ -37,6 +37,33 @@ public static partial class ProjectSetSearchFuncTest
                     ])
             ]);
 
+    // The SQL API where no found item has a project the time is accounted for
+    private static Mock<ISqlQueryEntitySetSupplier> BuildMockSqlApi()
+        =>
+        BuildMockSqlApi(default(FlatArray<DbLeadUnit>), default(FlatArray<DbOpportunityUnit>), default(FlatArray<DbIncidentProject>));
+
+    private static Mock<ISqlQueryEntitySetSupplier> BuildMockSqlApi(
+        in Result<FlatArray<DbLeadUnit>, Failure<Unit>> leads,
+        in Result<FlatArray<DbOpportunityUnit>, Failure<Unit>> opportunities,
+        in Result<FlatArray<DbIncidentProject>, Failure<Unit>> incidents)
+    {
+        var mock = new Mock<ISqlQueryEntitySetSupplier>();
+
+        _ = mock
+            .Setup(static a => a.QueryEntitySetOrFailureAsync<DbLeadUnit>(It.IsAny<IDbQuery>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(leads);
+
+        _ = mock
+            .Setup(static a => a.QueryEntitySetOrFailureAsync<DbOpportunityUnit>(It.IsAny<IDbQuery>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(opportunities);
+
+        _ = mock
+            .Setup(static a => a.QueryEntitySetOrFailureAsync<DbIncidentProject>(It.IsAny<IDbQuery>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(incidents);
+
+        return mock;
+    }
+
     private static Mock<IDataverseSearchSupplier> BuildMockDataverseApi(
         in Result<DataverseSearchOut, Failure<DataverseFailureCode>> result)
     {
