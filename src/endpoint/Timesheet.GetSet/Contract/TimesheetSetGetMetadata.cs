@@ -64,6 +64,19 @@ internal static class TimesheetSetGetMetadata
 
         public const string ProjectTypeExample = nameof(ProjectType.Project);
 
+        public const string FinProjectIdDescription
+            =
+            "Unique identifier of the project the time is accounted for.";
+
+        public const string FinProjectIdExample = "7c0e9c0a-6f5b-4f6e-9a57-0d8c2d1b9f11";
+
+        public const string FinProjectNameDescription
+            =
+            "Name of the project the time is accounted for. For a timesheet of a project it is the project itself, " +
+            "for a lead, an opportunity or an incident it is the project they are related to.";
+
+        public const string FinProjectNameExample = "Presales (MS)";
+
         public const string DurationDescription
             =
             "Duration logged in the timesheet.";

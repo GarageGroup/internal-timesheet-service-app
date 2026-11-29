@@ -48,6 +48,14 @@ public sealed record class TimesheetSetGetItem
     [StringExample(Out.ProjectCommentExample)]
     public string? ProjectComment { get; init; }
 
+    [SwaggerDescription(Out.FinProjectIdDescription)]
+    [StringExample(Out.FinProjectIdExample)]
+    public Guid? FinProjectId { get; init; }
+
+    [SwaggerDescription(Out.FinProjectNameDescription)]
+    [StringExample(Out.FinProjectNameExample)]
+    public string? FinProjectName { get; init; }
+
     [SwaggerDescription(Out.DurationDescription)]
     [IntegerExample(Out.DurationExample)]
     public decimal Duration { get; }

@@ -34,4 +34,12 @@ partial record class DbTimesheet
 
     [DbSelect(All, AliasName, $"{AliasName}.gg_date")]
     public DateTime Date {  get; init; }
+
+    // The project the time is accounted for. For a time entry of a project it is the project itself,
+    // for a lead, an opportunity or an incident it is the project they are related to
+    [DbSelect(All, AliasName, $"{AliasName}.gg_finproject_id")]
+    public Guid? FinProjectId { get; init; }
+
+    [DbSelect(All, AliasName, $"{AliasName}.gg_finproject_idname")]
+    public string? FinProjectName { get; init; }
 }

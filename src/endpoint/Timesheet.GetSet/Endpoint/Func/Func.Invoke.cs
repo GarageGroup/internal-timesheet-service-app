@@ -46,6 +46,8 @@ partial class TimesheetSetGetFunc
             isActive: dbTimesheet.TimesheetStateCode is StateCode.Active,
             date: DateOnly.FromDateTime(dbTimesheet.Date))
         {
-            ProjectComment = dbTimesheet.ProjectComment.OrNullIfWhiteSpace()
+            ProjectComment = dbTimesheet.ProjectComment.OrNullIfWhiteSpace(),
+            FinProjectId = dbTimesheet.FinProjectId,
+            FinProjectName = dbTimesheet.FinProjectName.OrNullIfWhiteSpace()
         };
 }
