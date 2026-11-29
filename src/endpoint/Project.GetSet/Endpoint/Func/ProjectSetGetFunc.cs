@@ -35,7 +35,8 @@ internal sealed partial class ProjectSetGetFunc(ISqlQueryEntitySetSupplier sqlAp
             name: dbProject.ProjectName,
             type: dbProject.ProjectType)
         {
-            Comment = dbProject.ProjectComment.OrNullIfWhiteSpace()
+            Comment = dbProject.ProjectComment.OrNullIfWhiteSpace(),
+            FinProjectName = dbProject.FinProjectName.OrNullIfWhiteSpace()
         };
 
     private static string? GetProjectName(IDbProject projectItem)

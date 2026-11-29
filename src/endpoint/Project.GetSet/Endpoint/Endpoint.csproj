@@ -13,6 +13,7 @@
   
   <ItemGroup>
     <ProjectReference Include="..\Contract\Contract.csproj" />
+    <ProjectReference Include="..\..\..\shared\FinProject\FinProject.csproj" />
   </ItemGroup>
   
   <ItemGroup>

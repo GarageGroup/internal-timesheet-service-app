@@ -10,4 +10,7 @@ partial record class DbIncident
 
     [DbSelect(All, AliasName, $"{AliasName}.title")]
     public string? ProjectName { get; init; }
+
+    [DbSelect(All, AliasName, $"{AliasName}.gg_supportprojectidname")]
+    public string? FinProjectName { get; init; }
 }

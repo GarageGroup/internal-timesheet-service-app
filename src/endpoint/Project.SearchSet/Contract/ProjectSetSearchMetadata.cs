@@ -55,6 +55,13 @@ internal static class ProjectSetSearchMetadata
             "Type of the project";
 
         public const string TypeExample = nameof(ProjectType.Project);
+
+        public const string FinProjectNameDescription
+            =
+            "Name of the project the time logged for this lead, opportunity or incident is accounted for. " +
+            "It is absent for a project, which is accounted for itself, and when such a project is not known.";
+
+        public const string FinProjectNameExample = "Presales (MS)";
     }
 
     public static class FailureCode

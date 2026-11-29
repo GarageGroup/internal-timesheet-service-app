@@ -13,11 +13,14 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Contract\Contract.csproj" />
+    <ProjectReference Include="..\..\..\shared\FinProject\FinProject.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="EarlyFuncPack.Core.AsyncPipeline" Version="0.3.0" />
     <PackageReference Include="GarageGroup.Infra.Dataverse.Api.Abstractions.Search" Version="3.13.2" />
+    <PackageReference Include="GarageGroup.Infra.Sql.Api.Abstractions.QueryEntitySet" Version="3.0.1" />
+    <PackageReference Include="GarageGroup.Infra.Sql.Api.Core.DbRequest" Version="4.0.1" />
     <PackageReference Include="PrimeFuncPack.Dependency.Core" Version="2.2.0" />
   </ItemGroup>
 

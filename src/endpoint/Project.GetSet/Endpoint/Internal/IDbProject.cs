@@ -15,4 +15,10 @@ internal interface IDbProject
     DateTime? UserLastTimesheetDate { get; }
 
     DateTime? LastTimesheetDate { get; }
+
+    // The project the time logged for a lead, an opportunity or an incident is accounted for.
+    // A project is accounted for itself, so it has no such project
+    string? FinProjectName
+        =>
+        null;
 }

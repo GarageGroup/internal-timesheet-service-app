@@ -13,4 +13,7 @@ partial record class DbLead
 
     [DbSelect(All, AliasName, $"{AliasName}.subject")]
     public string? Subject { get; init; }
+
+    [DbSelect(All, AliasName, $"{AliasName}.owningbusinessunitname")]
+    public string? BusinessUnitName { get; init; }
 }

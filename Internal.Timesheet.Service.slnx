@@ -92,6 +92,7 @@
     <Project Path="src/service/OpenPeriod/Test/Test.csproj" />
   </Folder>
   <Folder Name="/shared/">
+    <Project Path="src/shared/FinProject/FinProject.csproj" />
     <Project Path="src/shared/ProjectType/ProjectType.csproj" />
     <Project Path="src/shared/StateCode/StateCode.csproj" />
   </Folder>

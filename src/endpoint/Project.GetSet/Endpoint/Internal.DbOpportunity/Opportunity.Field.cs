@@ -10,4 +10,7 @@ partial record class DbOpportunity
 
     [DbSelect(All, AliasName, $"{AliasName}.name")]
     public string? ProjectName { get; init; }
+
+    [DbSelect(All, AliasName, $"{AliasName}.owningbusinessunitname")]
+    public string? BusinessUnitName { get; init; }
 }

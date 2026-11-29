@@ -25,4 +25,8 @@ internal sealed partial record class DbOpportunity : IDbEntity<DbOpportunity>, I
     DateTime? IDbProject.LastTimesheetDate
         =>
         null;
+
+    string? IDbProject.FinProjectName
+        =>
+        PresaleProject.FindName(BusinessUnitName);
 }
