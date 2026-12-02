@@ -158,6 +158,7 @@ jobs:
           APIM_WEB_API_ID: ${{ vars.APIM_WEB_API_ID }}
           APIM_WEB_API_PATH: ${{ vars.APIM_WEB_API_PATH }}
           APIM_SWAGGER_NAME: ${{ vars.APIM_SWAGGER_NAME }}
+          APIM_AUTHORIZATION_SERVER_ID: ${{ vars.APIM_AUTHORIZATION_SERVER_ID }}
           APIM_DNS: ${{ vars.APIM_DNS }}
           APIM_SUBKEY: ${{ steps.swagger_key.outputs.key }}
           WEB_APP_NAME: ${{ vars.WEB_APP_NAME }}

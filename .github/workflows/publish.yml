@@ -173,20 +173,11 @@ jobs:
           APIM_WEB_API_ID: ${{ vars.APIM_WEB_API_ID }}
           APIM_WEB_API_PATH: ${{ vars.APIM_WEB_API_PATH }}
           APIM_SWAGGER_NAME: ${{ vars.APIM_SWAGGER_NAME }}
-          TEST_APIM_DNS: ${{ vars.TEST_APIM_DNS }}
-          TEST_APIM_SUBKEY: ${{ steps.swagger.outputs.key }}
+          APIM_AUTHORIZATION_SERVER_ID: ${{ vars.APIM_AUTHORIZATION_SERVER_ID }}
+          APIM_DNS: ${{ vars.TEST_APIM_DNS }}
+          APIM_SUBKEY: ${{ steps.swagger.outputs.key }}
           WEB_APP_NAME: ${{ vars.WEB_APP_NAME }}
-        run: |
-          az apim api import \
-            --resource-group "$APIM_RESOURCE_GROUP" \
-            --service-name "$APIM_SERVICE_NAME" \
-            --api-id "$APIM_WEB_API_ID" \
-            --path "$APIM_WEB_API_PATH" \
-            --service-url "https://${WEB_APP_NAME}.azurewebsites.net/" \
-            --subscription-required false \
-            --specification-format OpenApi \
-            --specification-url "https://${TEST_APIM_DNS}/swagger/${APIM_SWAGGER_NAME}/swagger.json?subscription-key=${TEST_APIM_SUBKEY}" \
-            --only-show-errors
+        run: bash .infra/scripts/update-swagger.sh
       - name: Azure logout
         if: ${{ always() }}
         uses: azure/cli@v3

@@ -350,6 +350,7 @@ API `install.yml` по умолчанию выполняет настройку 
 | `APIM_WEB_API_PATH` | URL suffix основного API; Test использует `timesheet` |
 | `APIM_SWAGGER_NAME` | Сегмент Swagger route; Test использует `timesheet` |
 | `APIM_HEALTH_NAME` | Сегмент health route; Test использует `timesheet` |
+| `APIM_AUTHORIZATION_SERVER_ID` | Необязательная. ID OAuth 2.0 сервера авторизации APIM, который привязывается к API после каждого импорта Swagger; Test использует `timesheet-authorization` |
 | `APIM_DNS` | DNS gateway выбранной среды без `https://`; Test использует `apim-integration-platform-test-01.azure-api.net` |
 | `TEST_APIM_DNS` | DNS Test gateway для автоматического deployment: `apim-integration-platform-test-01.azure-api.net` |
 
@@ -423,6 +424,20 @@ az apim api show \
 
 Это часть URL после `/health/`. Её можно найти в APIM API `Health Check API`, открыв операцию
 `Timesheet bot api`. Для Test операция имеет шаблон `/timesheet`, поэтому значение — `timesheet`.
+
+#### `APIM_AUTHORIZATION_SERVER_ID`
+
+Импорт Swagger перезаписывает API и сбрасывает его сервер авторизации, из-за чего в Developer Portal
+пропадает блок Authorization тестовой консоли. Если переменная задана, сервер привязывается к API заново
+после каждого импорта; если нет — API остаётся без сервера авторизации. Значение — ID из раздела
+APIM `OAuth 2.0 + OpenID Connect`:
+
+```bash
+az rest --method get \
+  --url "https://management.azure.com/subscriptions/<subscription-id>/resourceGroups/rg-integration-platform-test/providers/Microsoft.ApiManagement/service/apim-integration-platform-test-01/authorizationServers?api-version=2024-05-01" \
+  --query "value[].name" \
+  --output tsv
+```
 
 ## Секреты GitHub Environment
 
