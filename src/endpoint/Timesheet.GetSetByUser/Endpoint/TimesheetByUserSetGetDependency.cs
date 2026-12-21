@@ -15,8 +15,9 @@ public static class TimesheetByUserSetGetDependency
     {
         ArgumentNullException.ThrowIfNull(dependency);
 
-        return dependency.UseTimesheetSetGetFunc(activeEmployeesOnly: true).Map<ITimesheetByUserSetGetFunc>(
-            static func => new TimesheetByUserSetGetFunc(func));
+        return dependency
+            .With(dependency.UseTimesheetSetGetFunc(activeEmployeesOnly: true))
+            .Fold<ITimesheetByUserSetGetFunc>(static (sqlApi, func) => new TimesheetByUserSetGetFunc(sqlApi, func));
     }
 
     public static Dependency<TimesheetByUserSetGetEndpoint> UseTimesheetByUserSetGetEndpoint<TSqlApi>(

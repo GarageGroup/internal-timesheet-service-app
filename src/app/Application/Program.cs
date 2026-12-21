@@ -19,6 +19,7 @@ static class Program
         .UseLastProjectSetGetEndpoint()
         .UseTimesheetSetGetEndpoint()
         .UseUserSetSearchEndpoint()
+        .UsePtoRequestByUserSetGetEndpoint()
         .UseTimesheetByUserSetGetEndpoint()
         .UseTimesheetModifyEndpointSet()
         .UseTimesheetDeleteEndpoint()

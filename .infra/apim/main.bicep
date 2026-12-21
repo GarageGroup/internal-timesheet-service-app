@@ -45,7 +45,7 @@ resource webApiPolicy 'Microsoft.ApiManagement/service/apis/policies@2024-05-01'
       </required-claims>
     </validate-azure-ad-token>
     <choose>
-      <when condition="@(context.Operation.Id == &quot;search-users&quot; || context.Operation.Id == &quot;get-timesheets-by-user&quot;)">
+      <when condition="@(context.Operation.Id == &quot;search-users&quot; || context.Operation.Id == &quot;get-timesheets-by-user&quot; || context.Operation.Id == &quot;get-pto-requests-by-user&quot;)">
         <validate-azure-ad-token tenant-id="{{GarageTenantId}}" failed-validation-httpcode="403" failed-validation-error-message="Forbidden">
           <audiences>
             <audience>{{TimesheetCertificateClientId}}</audience>

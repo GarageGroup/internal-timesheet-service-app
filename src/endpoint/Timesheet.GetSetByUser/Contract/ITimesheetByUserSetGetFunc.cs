@@ -10,6 +10,6 @@ namespace GarageGroup.Internal.Timesheet;
 [EndpointTag("Timesheet")]
 public interface ITimesheetByUserSetGetFunc
 {
-    ValueTask<Result<TimesheetSetGetOut, Failure<Unit>>> InvokeAsync(
+    ValueTask<Result<TimesheetByUserSetGetOut, Failure<Unit>>> InvokeAsync(
         TimesheetByUserSetGetIn input, CancellationToken cancellationToken);
 }

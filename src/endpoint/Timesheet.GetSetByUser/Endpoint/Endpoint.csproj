@@ -18,6 +18,8 @@
 
   <ItemGroup>
     <PackageReference Include="GarageGroup.Infra.Sql.Api.Abstractions.QueryEntitySet" Version="3.0.1" />
+    <PackageReference Include="GarageGroup.Infra.Sql.Api.Core.DbRequest" Version="4.0.1" />
+    <PackageReference Include="GarageGroup.Core.AsyncPipeline.Extensions" Version="0.4.1" />
     <PackageReference Include="PrimeFuncPack.Dependency.Core" Version="2.2.0" />
   </ItemGroup>
 
