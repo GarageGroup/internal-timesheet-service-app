@@ -10,5 +10,7 @@ partial class ApplicationHost
     {
         ArgumentNullException.ThrowIfNull(builder);
         _ = builder.Services.AddTokenCredentialStandardAsSingleton();
+        _ = builder.Services.AddSingleton(new ManagerAccessMiddleware.ManagerAccessOptions(
+            ManagerAccessMiddleware.BuildValidation(builder.Configuration), builder.Configuration["ManagerAccess:BotClientId"]));
     }
 }

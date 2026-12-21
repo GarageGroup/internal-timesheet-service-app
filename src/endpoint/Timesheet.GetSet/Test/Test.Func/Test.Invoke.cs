@@ -9,11 +9,13 @@ namespace GarageGroup.Internal.Timesheet.Endpoint.Timesheet.GetSet.Test;
 
 partial class TimesheetSetGetFuncTest
 {
-    [Fact]
-    public static async Task InvokeAsync_ExpectSqlApiCalledOnce()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public static async Task InvokeAsync_ExpectSqlApiCalledOnce(bool activeEmployeesOnly)
     {
         var mockSqlApi = BuildMockSqlApi(SomeDbTimesheetSet);
-        var func = new TimesheetSetGetFunc(mockSqlApi.Object);
+        var func = new TimesheetSetGetFunc(mockSqlApi.Object, activeEmployeesOnly);
 
         var input = new TimesheetSetGetIn(
             systemUserId: new("bd8b8e33-554e-e611-80dc-c4346bad0190"),
@@ -59,7 +61,9 @@ partial class TimesheetSetGetFuncTest
                             {
                                 Filters =
                                 [
-                                    new DbRawFilter("t.ownerid = u.systemuserid"),
+                                    new DbRawFilter(activeEmployeesOnly
+                                        ? "t.ownerid = u.systemuserid AND u.isdisabled = 0 AND u.applicationid IS NULL"
+                                        : "t.ownerid = u.systemuserid"),
                                     new DbParameterFilter(
                                         fieldName: "u.azureactivedirectoryobjectid",
                                         @operator: DbFilterOperator.Equal,

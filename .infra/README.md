@@ -489,3 +489,15 @@ Foundry, таблицы истории и агентская UAMI бота. Foun
 
 Настройки `Agent__*` из Web App удаляет сам `install.yml`. Foundry account и UAMI `<Function App>-agent`
 удалять нельзя: ими пользуется бот.
+
+## Просмотр списаний активных сотрудников в Test
+
+Роль `Timesheet.Manager` даёт чтение списаний всех активных сотрудников. Прав на изменение чужих записей она не добавляет.
+
+1. До Install сверьте `APIM_CERTIFICATE_CLIENT_ID` с client ID ресурса, указанного в `TIMESHEET_API_AUDIENCE` бота. В Test это приложение `bot-internal-gtimesheet-test`, а не клиент входа `APIM_BOT_SIGN_IN_CLIENT_ID`. Текущая конфигурация предполагает токены v2, URI с client ID в конце и делегированный scope `default`. Для новой среды сначала проверьте эти условия.
+2. Install API с infrastructure выполняет `ensure-manager-role.sh` через DIRECTORY_DEPLOY_CLIENT_ID. Нужен доступ Microsoft Graph к обновлению регистрации (например, Application.ReadWrite.All с admin consent). Скрипт проверяет приложение, сохраняет остальные роли и создаёт роль типа User при отсутствии. Не редактируйте appRoles параллельно. При несовместимой существующей роли шаг останавливается.
+3. Включите settings и apim. Web App получает ManagerAccess__TenantId, ManagerAccess__Audience и ManagerAccess__BotClientId. При отсутствии tenant или audience новые методы закрыты. Политика API ограничивает операции search-users и get-timesheets-by-user. Проверьте operationId после импорта Swagger. Для публикации кода нужен деплой и обновление Swagger, если bootstrap выключен.
+4. В Entra ID → Enterprise applications → приложение ресурса → Users and groups → Add user/group назначьте Timesheet Manager только согласованным пользователям. Install никому её не назначает. После изменения роли повторите вход для нового токена.
+5. Проверьте обе операции через APIM с пользовательским токеном без роли (403) и с ролью. POST /searchUsers принимает searchText, возвращает до 20 активных сотрудников по ФИО или email. POST /getTimesheetsByUser принимает userId из поиска (Entra oid), dateFrom и dateTo включительно. У отключённого сотрудника по старому ID результат пустой. Сравните с собственными списаниями сотрудника за период. Проверьте, что /getTimesheets доступен как раньше.
+
+Для отзыва доступа снимите назначение. Учитывайте срок жизни уже выпущенных токенов. Для экстренного закрытия обеих операций запретите их в APIM и отключите ManagerAccess__Audience в Web App до исправления. Не удаляйте существующие роли других приложений.

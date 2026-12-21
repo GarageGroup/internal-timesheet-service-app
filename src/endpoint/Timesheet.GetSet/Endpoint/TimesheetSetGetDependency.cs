@@ -10,18 +10,18 @@ namespace GarageGroup.Internal.Timesheet;
 public static class TimesheetSetGetDependency
 {
     public static Dependency<ITimesheetSetGetFunc> UseTimesheetSetGetFunc<TSqlApi>(
-        this Dependency<TSqlApi> dependency)
+        this Dependency<TSqlApi> dependency, bool activeEmployeesOnly = false)
         where TSqlApi : ISqlQueryEntitySetSupplier
     {
         ArgumentNullException.ThrowIfNull(dependency);
 
         return dependency.Map<ITimesheetSetGetFunc>(CreateFunc);
 
-        static TimesheetSetGetFunc CreateFunc(TSqlApi sqlApi)
+        TimesheetSetGetFunc CreateFunc(TSqlApi sqlApi)
         {
             ArgumentNullException.ThrowIfNull(sqlApi);
 
-            return new(sqlApi);
+            return new(sqlApi, activeEmployeesOnly);
         }
     }
 
