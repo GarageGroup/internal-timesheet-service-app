@@ -48,6 +48,7 @@
     <PackageReference Include="GarageGroup.Infra.Swagger.Builder" Version="4.0.0" />
     <PackageReference Include="GarageGroup.Infra.Swagger.UI" Version="3.0.0" />
     <PackageReference Include="GarageGroup.Infra.Telegram.Bot.Api" Version="0.3.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
 </Project>
