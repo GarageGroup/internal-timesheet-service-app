@@ -35,7 +35,16 @@ internal sealed class UserSetSearchFunc(ISqlQueryEntitySetSupplier sqlApi) : IUs
             users => new UserSetSearchOut
             {
                 Users = users.AsEnumerable().Skip(skip).Take(top)
-                    .Select(static user => new UserSetSearchItem(user.UserId, user.FullName, user.Email))
+                    .Select(static user => new UserSetSearchItem(
+                        user.UserId,
+                        user.FullName,
+                        user.Email,
+                        user.TypeCode switch
+                        {
+                            367540000 => "Hourly",
+                            367540001 => "Proportional",
+                            _ => null
+                        }))
                     .ToFlatArray(),
                 NextSkip = users.Length - skip > top ? skip + top : null
             });

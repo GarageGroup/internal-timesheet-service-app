@@ -30,8 +30,8 @@ public static class UserSetSearchFuncTest
 
         FlatArray<DbUser> users =
         [
-            new() { UserId = Guid.NewGuid(), FullName = "A" },
-            new() { UserId = Guid.NewGuid(), FullName = "B" },
+            new() { UserId = Guid.NewGuid(), FullName = "A", TypeCode = 367540000 },
+            new() { UserId = Guid.NewGuid(), FullName = "B", TypeCode = 367540001 },
             new() { UserId = Guid.NewGuid(), FullName = "C" }
         ];
         _ = sql.Setup(a => a.QueryEntitySetOrFailureAsync<DbUser>(query, token)).ReturnsAsync(users);
@@ -41,7 +41,8 @@ public static class UserSetSearchFuncTest
         var expected = new UserSetSearchOut
         {
             Users = users.AsEnumerable().Skip(first).Take(count)
-                .Select(static user => new UserSetSearchItem(user.UserId, user.FullName, null))
+                .Select(static user => new UserSetSearchItem(
+                    user.UserId, user.FullName, null, user.FullName switch { "A" => "Hourly", "B" => "Proportional", _ => null }))
                 .ToFlatArray(),
             NextSkip = nextSkip
         };
@@ -76,11 +77,11 @@ public static class UserSetSearchFuncTest
             Orders = [new("u.fullname", DbOrderType.Ascending), new("u.systemuserid", DbOrderType.Ascending)]
         };
 
-        FlatArray<DbUser> users = [new() { UserId = id, FullName = "Demo", Email = "demo@example.org" }];
+        FlatArray<DbUser> users = [new() { UserId = id, FullName = "Demo", Email = "demo@example.org", TypeCode = 999 }];
         _ = sql.Setup(a => a.QueryEntitySetOrFailureAsync<DbUser>(expected, token)).ReturnsAsync(users);
 
         var actual = await new UserSetSearchFunc(sql.Object).InvokeAsync(new(" demo "), token);
 
-        Assert.StrictEqual(new UserSetSearchOut { Users = [new(id, "Demo", "demo@example.org")] }, actual);
+        Assert.StrictEqual(new UserSetSearchOut { Users = [new(id, "Demo", "demo@example.org", null)] }, actual);
     }
 }

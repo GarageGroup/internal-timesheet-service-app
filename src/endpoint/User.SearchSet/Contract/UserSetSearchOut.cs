@@ -12,4 +12,4 @@ public readonly record struct UserSetSearchOut
     public int? NextSkip { get; init; }
 }
 
-public sealed record class UserSetSearchItem(Guid UserId, string? FullName, string? Email);
+public sealed record class UserSetSearchItem(Guid UserId, string? FullName, string? Email, string? TimesheetType);

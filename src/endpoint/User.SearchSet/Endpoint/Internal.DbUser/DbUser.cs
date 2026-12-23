@@ -14,4 +14,7 @@ internal sealed partial record class DbUser : IDbEntity<DbUser>
 
     [DbSelect("QueryAll", "u", "u.internalemailaddress")]
     public string? Email { get; init; }
+
+    [DbSelect("QueryAll", "u", "u.gg_timesheet_type")]
+    public int? TypeCode { get; init; }
 }
