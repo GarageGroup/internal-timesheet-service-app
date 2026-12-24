@@ -47,8 +47,8 @@ internal static class ManagerAccessMiddleware
         var route = path?.Trim('/');
 
         return string.Equals(route, "searchUsers", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(route, "getPtoRequestsByUser", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(route, "getTimesheetsByUser", StringComparison.OrdinalIgnoreCase);
+            string.Equals(route, "getPtoRequests", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(route, "getTimesheetsByUsers", StringComparison.OrdinalIgnoreCase);
     }
 
     private static void ConfigureSwagger(OpenApiDocument document)

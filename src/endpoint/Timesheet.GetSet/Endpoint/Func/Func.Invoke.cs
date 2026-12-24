@@ -34,7 +34,7 @@ partial class TimesheetSetGetFunc
                 Timesheets = @out.Map(MapTimesheet)
             });
 
-    private static TimesheetSetGetItem MapTimesheet(DbTimesheet dbTimesheet)
+    internal static TimesheetSetGetItem MapTimesheet(DbTimesheet dbTimesheet)
         =>
         new(
             duration: dbTimesheet.Duration,
