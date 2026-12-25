@@ -15,13 +15,6 @@ public sealed record class PtoRequestSetGetItem
 
     public required DateOnly EndDate { get; init; }
 
-    public required string Status { get; init; }
-
-    public required bool IsActive { get; init; }
-
-    [SwaggerDescription("Historical approval flag. Check current status separately.")]
-    public bool? HasBeenApproved { get; init; }
-
     [SwaggerDescription("HalfDay, OneDay or MultipleDays.")]
     public string? DurationType { get; init; }
 

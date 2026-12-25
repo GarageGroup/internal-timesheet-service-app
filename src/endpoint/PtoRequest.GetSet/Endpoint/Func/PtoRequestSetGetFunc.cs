@@ -42,18 +42,6 @@ internal sealed class PtoRequestSetGetFunc(ISqlQueryEntitySetSupplier sqlApi) : 
             },
             StartDate = DateOnly.FromDateTime(request.StartDate),
             EndDate = DateOnly.FromDateTime(request.EndDate ?? request.TechnicalEndDate ?? request.StartDate),
-            Status = request.StatusCode switch
-            {
-                1 => "Active",
-                2 => "Untaken",
-                367540001 => "Declined",
-                122720001 => "Pending",
-                100000002 => "Approved",
-                100000003 => "HardBooked",
-                _ => "Unknown"
-            },
-            IsActive = request.StateCode is 0,
-            HasBeenApproved = request.HasBeenApproved,
             DurationType = request.DurationCode switch
             {
                 100000000 => "HalfDay",

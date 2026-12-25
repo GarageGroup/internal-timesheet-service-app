@@ -8,6 +8,8 @@ namespace GarageGroup.Internal.Timesheet;
 [DbJoin(DbJoinType.Inner, "systemuser", "u", "e.gg_userid = u.systemuserid")]
 internal sealed partial record class DbPtoRequest : IDbEntity<DbPtoRequest>
 {
+    internal const int Approved = 100000002;
+
     internal const int Vacation = 122720001;
 
     internal const int DayOff = 100000001;
@@ -29,15 +31,6 @@ internal sealed partial record class DbPtoRequest : IDbEntity<DbPtoRequest>
 
     [DbSelect("QueryAll", "r", "r.gg_end_date_tech")]
     public DateTime? TechnicalEndDate { get; init; }
-
-    [DbSelect("QueryAll", "r", "r.statuscode")]
-    public int StatusCode { get; init; }
-
-    [DbSelect("QueryAll", "r", "r.statecode")]
-    public int StateCode { get; init; }
-
-    [DbSelect("QueryAll", "r", "r.gg_been_approved_is")]
-    public bool? HasBeenApproved { get; init; }
 
     [DbSelect("QueryAll", "r", "r.gg_duration_type")]
     public int? DurationCode { get; init; }
