@@ -42,4 +42,7 @@ partial record class DbTimesheet
 
     [DbSelect(All, AliasName, $"{AliasName}.gg_finproject_idname")]
     public string? FinProjectName { get; init; }
+
+    [DbSelect(All, AliasName, $"{AliasName}.ownerid")]
+    public Guid OwnerId { get; init; }
 }

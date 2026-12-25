@@ -31,7 +31,40 @@ resource webApiPolicy 'Microsoft.ApiManagement/service/apis/policies@2024-05-01'
   name: 'policy'
   properties: {
     format: 'rawxml'
-    value: '<policies><inbound><base /><validate-azure-ad-token tenant-id="{{GarageTenantId}}" output-token-variable-name="jwt"><client-application-ids><application-id>{{TimesheetCertificateClientId}}</application-id><application-id>{{TimesheetBotSignInClientId}}</application-id></client-application-ids><required-claims><claim name="systemUserId" /></required-claims></validate-azure-ad-token><set-backend-service base-url="${backendServiceUrl}" /><authentication-certificate certificate-id="${backendCertificateId}" /></inbound><backend><base /></backend><outbound><base /></outbound><on-error><base /></on-error></policies>'
+    value: replace(replace('''
+<policies>
+  <inbound>
+    <base />
+    <validate-azure-ad-token tenant-id="{{GarageTenantId}}" output-token-variable-name="jwt">
+      <client-application-ids>
+        <application-id>{{TimesheetCertificateClientId}}</application-id>
+        <application-id>{{TimesheetBotSignInClientId}}</application-id>
+      </client-application-ids>
+      <required-claims>
+        <claim name="systemUserId" />
+      </required-claims>
+    </validate-azure-ad-token>
+    <choose>
+      <when condition="@(context.Operation.Id == &quot;search-users&quot; || context.Operation.Id == &quot;get-timesheets-by-users&quot; || context.Operation.Id == &quot;get-pto-requests&quot;)">
+        <validate-azure-ad-token tenant-id="{{GarageTenantId}}" failed-validation-httpcode="403" failed-validation-error-message="Forbidden">
+          <audiences>
+            <audience>{{TimesheetCertificateClientId}}</audience>
+          </audiences>
+          <required-claims>
+            <claim name="roles" match="any"><value>Timesheet.Manager</value></claim>
+            <claim name="scp" match="any" separator=" "><value>default</value></claim>
+          </required-claims>
+        </validate-azure-ad-token>
+      </when>
+    </choose>
+    <set-backend-service base-url="__BACKEND__" />
+    <authentication-certificate certificate-id="__CERTIFICATE__" />
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>
+''', '__BACKEND__', backendServiceUrl), '__CERTIFICATE__', backendCertificateId)
   }
 }
 

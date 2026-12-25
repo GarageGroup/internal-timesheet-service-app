@@ -65,6 +65,21 @@
     <Project Path="src/endpoint/Timesheet.GetSet/Endpoint/Endpoint.csproj" />
     <Project Path="src/endpoint/Timesheet.GetSet/Test/Test.csproj" />
   </Folder>
+  <Folder Name="/endpoint/PtoRequest.GetSet/">
+    <Project Path="src/endpoint/PtoRequest.GetSet/Contract/Contract.csproj" />
+    <Project Path="src/endpoint/PtoRequest.GetSet/Endpoint/Endpoint.csproj" />
+    <Project Path="src/endpoint/PtoRequest.GetSet/Test/Test.csproj" />
+  </Folder>
+  <Folder Name="/endpoint/User.SearchSet/">
+    <Project Path="src/endpoint/User.SearchSet/Contract/Contract.csproj" />
+    <Project Path="src/endpoint/User.SearchSet/Endpoint/Endpoint.csproj" />
+    <Project Path="src/endpoint/User.SearchSet/Test/Test.csproj" />
+  </Folder>
+  <Folder Name="/endpoint/Timesheet.GetSetByUsers/">
+    <Project Path="src/endpoint/Timesheet.GetSetByUsers/Contract/Contract.csproj" />
+    <Project Path="src/endpoint/Timesheet.GetSetByUsers/Endpoint/Endpoint.csproj" />
+    <Project Path="src/endpoint/Timesheet.GetSetByUsers/Test/Test.csproj" />
+  </Folder>
   <Folder Name="/endpoint/Timesheet.Modify/">
     <Project Path="src/endpoint/Timesheet.Modify/Contract/Contract.csproj" />
     <Project Path="src/endpoint/Timesheet.Modify/Endpoint/Endpoint.csproj" />

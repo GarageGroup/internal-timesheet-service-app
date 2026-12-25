@@ -14,7 +14,7 @@ partial record class DbTimesheet
             fieldValues: Enum.GetValues<ProjectType>().Select(AsInt32).OrderBy(Pipeline.Pipe).Select(AsObject).ToFlatArray(),
             parameterPrefix: "projectTypeCode");
 
-    internal static DbExistsFilter BuildOwnerFilter(Guid ownerId)
+    internal static DbExistsFilter BuildOwnerFilter(Guid ownerId, bool activeEmployeesOnly)
         =>
         new(
             selectQuery: new("systemuser", "u")
@@ -25,7 +25,9 @@ partial record class DbTimesheet
                 {
                     Filters =
                     [
-                        new DbRawFilter($"{AliasName}.ownerid = u.systemuserid"),
+                        new DbRawFilter(activeEmployeesOnly
+                            ? $"{AliasName}.ownerid = u.systemuserid AND u.isdisabled = 0 AND u.applicationid IS NULL"
+                            : $"{AliasName}.ownerid = u.systemuserid"),
                         new DbParameterFilter("u.azureactivedirectoryobjectid", DbFilterOperator.Equal, ownerId, "ownerId")
                     ]
                 }

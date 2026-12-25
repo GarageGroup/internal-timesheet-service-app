@@ -13,13 +13,13 @@ partial class TimesheetSetGetFunc
         AsyncPipeline.Pipe(
             input, cancellationToken)
         .Pipe(
-            static @in => DbTimesheet.QueryAll with
+            @in => DbTimesheet.QueryAll with
             {
                 Filter = new DbCombinedFilter(DbLogicalOperator.And)
                 {
                     Filters =
                     [
-                        DbTimesheet.BuildOwnerFilter(@in.SystemUserId),
+                        DbTimesheet.BuildOwnerFilter(@in.SystemUserId, activeEmployeesOnly),
                         DbTimesheet.BuildDateFilter(@in.DateFrom, @in.DateTo),
                         DbTimesheet.AllowedProjectTypeSetFilter
                     ]
@@ -34,7 +34,7 @@ partial class TimesheetSetGetFunc
                 Timesheets = @out.Map(MapTimesheet)
             });
 
-    private static TimesheetSetGetItem MapTimesheet(DbTimesheet dbTimesheet)
+    internal static TimesheetSetGetItem MapTimesheet(DbTimesheet dbTimesheet)
         =>
         new(
             duration: dbTimesheet.Duration,

@@ -25,6 +25,9 @@
     <ProjectReference Include="..\..\endpoint\Tag.GetSet\Endpoint\Endpoint.csproj" />
     <ProjectReference Include="..\..\endpoint\Timesheet.Delete\Endpoint\Endpoint.csproj" />
     <ProjectReference Include="..\..\endpoint\Timesheet.GetSet\Endpoint\Endpoint.csproj" />
+    <ProjectReference Include="..\..\endpoint\PtoRequest.GetSet\Endpoint\Endpoint.csproj" />
+    <ProjectReference Include="..\..\endpoint\User.SearchSet\Endpoint\Endpoint.csproj" />
+    <ProjectReference Include="..\..\endpoint\Timesheet.GetSetByUsers\Endpoint\Endpoint.csproj" />
     <ProjectReference Include="..\..\endpoint\Timesheet.Modify\Endpoint\Endpoint.csproj" />
     <ProjectReference Include="..\..\endpoint\User.SignIn\Endpoint\Endpoint.csproj" />
     <ProjectReference Include="..\..\endpoint\User.SignOut\Endpoint\Endpoint.csproj" />
@@ -45,6 +48,7 @@
     <PackageReference Include="GarageGroup.Infra.Swagger.Builder" Version="4.0.0" />
     <PackageReference Include="GarageGroup.Infra.Swagger.UI" Version="3.0.0" />
     <PackageReference Include="GarageGroup.Infra.Telegram.Bot.Api" Version="0.3.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
 </Project>
